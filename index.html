@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的日记本</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📔 我的日记本</h1>
+            <nav>
+                <button class="nav-btn active" onclick="showPage('record')">记录日记</button>
+                <button class="nav-btn" onclick="showPage('query')">查询日记</button>
+            </nav>
+        </header>
+
+        <!-- 记录页面 -->
+        <div id="record-page" class="page active">
+            <div class="record-box">
+                <h2>✍️ 记录今天</h2>
+                <div class="form-group">
+                    <label for="diary-date">日期：</label>
+                    <input type="date" id="diary-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="diary-content">日记内容（最多10000字）：</label>
+                    <textarea 
+                        id="diary-content" 
+                        placeholder="记录今天发生的事情..."
+                        maxlength="10000"
+                        required
+                    ></textarea>
+                    <div class="char-count">
+                        <span id="char-count">0</span> / 10000 字
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="diary-attachment">上传附件：</label>
+                    <input type="file" id="diary-attachment" multiple>
+                    <div id="file-list" class="file-list"></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="saveDiary()">💾 保存</button>
+                    <button class="btn btn-secondary" onclick="rewriteDiary()">🔄 重写</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 查询页面 -->
+        <div id="query-page" class="page">
+            <div class="query-box">
+                <h2>🔍 查询日记</h2>
+                <div class="query-form">
+                    <div class="query-type">
+                        <label>
+                            <input type="radio" name="query-type" value="single" checked onchange="toggleQueryType()">
+                            单日查询
+                        </label>
+                        <label>
+                            <input type="radio" name="query-type" value="range" onchange="toggleQueryType()">
+                            区间查询
+                        </label>
+                    </div>
+                    <div id="single-date-query" class="query-inputs">
+                        <label>选择日期：</label>
+                        <input type="date" id="query-single-date">
+                    </div>
+                    <div id="range-date-query" class="query-inputs" style="display:none;">
+                        <label>起始日期：</label>
+                        <input type="date" id="query-start-date">
+                        <label>结束日期：</label>
+                        <input type="date" id="query-end-date">
+                    </div>
+                    <button class="btn btn-primary" onclick="queryDiary()">🔍 查询</button>
+                </div>
+            </div>
+
+            <div class="results-box">
+                <h3>查询结果</h3>
+                <div id="query-results" class="results-list">
+                    <p class="no-data">请选择查询条件并点击查询按钮</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3>日记详情</h3>
+            <div class="detail-date" id="modal-date"></div>
+            <div class="detail-time" id="modal-time"></div>
+            <div class="detail-content" id="modal-content"></div>
+            <div class="detail-attachments" id="modal-attachments"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
